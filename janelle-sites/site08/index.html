@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Janelle · Love Meter</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: linear-gradient(180deg, #fff, #f4fff8); display: grid; place-items: center; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; }
+    .wrap { background: #fff; border: 1px solid #0001; border-radius: 16px; padding: 20px; width: min(720px, 92vw); box-shadow: 0 10px 30px #00c85322; }
+    h1 { margin: 0 0 10px; text-align: center; }
+    .form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+    input { padding: 10px 12px; border: 1px solid #0002; border-radius: 10px; }
+    button { background: #00c853; color: #fff; border: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+    .meter { margin-top: 16px; height: 16px; background: #f1f1f1; border-radius: 10px; overflow: hidden; border: 1px solid #0001; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4d88, #ffc107); transition: width .9s ease; }
+    .result { text-align: center; margin-top: 10px; font-weight: 700; }
+    a.back { display: inline-block; margin-top: 14px; color:#ff4d88; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Love Meter (highly scientific)</h1>
+    <div class="form">
+      <input id="you" placeholder="Your name" />
+      <input id="crush" placeholder="Your crush" value="Janelle" />
+      <button id="go">Calculate</button>
+    </div>
+    <div class="meter"><div class="bar" id="bar"></div></div>
+    <div class="result" id="result"></div>
+    <a class="back" href="../">← Back</a>
+  </div>
+  <script>
+    const you = document.getElementById('you');
+    const crush = document.getElementById('crush');
+    const bar = document.getElementById('bar');
+    const result = document.getElementById('result');
+    document.getElementById('go').onclick = () => {
+      const a = (you.value || 'Me').trim();
+      const b = (crush.value || 'Janelle').trim();
+      const pct = 100; // destiny says so
+      bar.style.width = pct + '%';
+      result.textContent = `${a} ❤ ${b} = ${pct}% (peer-reviewed)`;
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle · A Gentle Letter</title>
+  <style>
+    :root {
+      --bg: linear-gradient(180deg, #fff, #fff6fa 50%, #ffe9f2 100%);
+      --ink: #222;
+      --muted: #0008;
+      --rose: #ff4d88;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: grid; place-items: center;
+      padding: 24px; 
+    }
+    .card {
+      width: min(800px, 92vw);
+      background: #fff;
+      border: 1px solid #00000014;
+      border-radius: 18px;
+      box-shadow: 0 20px 60px #ff4d8822;
+      padding: clamp(18px, 4vw, 38px);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4.8vw, 46px); letter-spacing: .3px; }
+    .salute { color: var(--muted); margin-bottom: 16px; font-size: clamp(14px, 2.4vw, 16px); }
+    p { line-height: 1.75; font-size: clamp(16px, 2.6vw, 19px); margin: 14px 0; }
+    .heartline { margin: 22px 0; text-align: center; }
+    .heart {
+      display: inline-block; font-size: 28px; transition: transform .25s ease;
+      filter: drop-shadow(0 6px 10px #ff4d8830);
+      cursor: pointer;
+    }
+    .heart:hover { transform: scale(1.2) rotate(-6deg); }
+    .sig { margin-top: 24px; opacity: .8; font-size: 15px; }
+    a.back { display: inline-block; margin-top: 22px; font-size: 14px; color: var(--rose); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Dear Janelle,</h1>
+    <div class="salute">A quiet note on a bright day.</div>
+    <p>
+      I love the way your name feels like a sunrise—soft at first, then suddenly everything is warm.
+      With you, ordinary moments turn into little celebrations: a shared look, a quiet laugh,
+      a walk that ends with us not wanting to say goodbye yet.
+    </p>
+    <p>
+      If there is a word gentler than love, I would use it for you. If there is a promise stronger than
+      always, I would make it twice.
+    </p>
+    <div class="heartline" title="bloom">
+      <span class="heart" id="h1">💗</span>
+      <span class="heart" id="h2">💖</span>
+      <span class="heart" id="h3">💞</span>
+    </div>
+    <p>
+      So here it is, simply: I love you, Janelle. Today, and all the small tomorrows we get to turn into forever.
+    </p>
+    <div class="sig">— always, me</div>
+    <a class="back" href="../">← Back</a>
+  </div>
+  <script>
+    const hearts = ["h1","h2","h3"].map(id => document.getElementById(id));
+    hearts.forEach((el, i) => {
+      el.addEventListener('click', () => {
+        const burst = document.createElement('div');
+        burst.textContent = '❤';
+        burst.style.position = 'fixed';
+        burst.style.left = (window.innerWidth/2 + (i-1)*40) + 'px';
+        burst.style.top = (window.innerHeight/2 - 20) + 'px';
+        burst.style.fontSize = '22px';
+        burst.style.pointerEvents = 'none';
+        burst.style.transition = 'transform 800ms ease, opacity 800ms ease';
+        document.body.appendChild(burst);
+        requestAnimationFrame(() => {
+          burst.style.transform = `translate(${(Math.random()-0.5)*160}px, -120px) scale(1.8)`;
+          burst.style.opacity = '0';
+        });
+        setTimeout(() => burst.remove(), 850);
+      });
+    });
+  </script>
+</body>
+</html>

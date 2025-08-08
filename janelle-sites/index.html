@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle — 10 Little Love Sites</title>
+  <meta name="description" content="Ten different love notes for Janelle." />
+  <style>
+    :root {
+      --bg: radial-gradient(1200px 800px at 10% 10%, #ffe6f0, transparent 60%),
+             radial-gradient(1000px 700px at 90% 20%, #e6f7ff, transparent 60%),
+             radial-gradient(900px 900px at 50% 100%, #fff7e6, transparent 60%),
+             #fff;
+      --card: #ffffffaa;
+      --ink: #222;
+      --accent: #ff4d88;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .wrap {
+      width: min(1100px, 92vw);
+      padding: 32px 20px 48px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); margin: 6px 0 10px; }
+    p.lead { margin: 0; opacity: .8; font-size: clamp(14px, 2.6vw, 18px); }
+
+    .grid {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    a.card {
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      backdrop-filter: blur(6px);
+      border: 1px solid #00000010;
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      align-items: center;
+      transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    a.card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px #00000014;
+      border-color: #00000025;
+    }
+    .icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff8fb3, #ff4d88);
+      display: grid; place-items: center; color: white; font-size: 28px;
+    }
+    .title { font-weight: 700; font-size: 18px; }
+    .desc { opacity: .8; font-size: 14px; margin-top: 3px; }
+    footer { text-align: center; margin-top: 30px; opacity: .8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="font-size:28px">💌</div>
+      <h1>For Janelle</h1>
+      <p class="lead">Ten tiny websites, ten different ways to say the same thing: I love you.</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="./site01/">
+        <div class="icon">💖</div>
+        <div>
+          <div class="title">01 · A Gentle Letter</div>
+          <div class="desc">A soft, simple note—straight from my heart.</div>
+        </div>
+      </a>
+      <a class="card" href="./site02/">
+        <div class="icon">💗</div>
+        <div>
+          <div class="title">02 · Floating Hearts</div>
+          <div class="desc">Let the page fill with all the feelings.</div>
+        </div>
+      </a>
+      <a class="card" href="./site03/">
+        <div class="icon">⌨️</div>
+        <div>
+          <div class="title">03 · Typed Confession</div>
+          <div class="desc">Words appear as I find them for you.</div>
+        </div>
+      </a>
+      <a class="card" href="./site04/">
+        <div class="icon">🗓️</div>
+        <div>
+          <div class="title">04 · Little Timeline</div>
+          <div class="desc">A few moments that made me fall harder.</div>
+        </div>
+      </a>
+      <a class="card" href="./site05/">
+        <div class="icon">📷</div>
+        <div>
+          <div class="title">05 · Polaroid Wall</div>
+          <div class="desc">Snapshots imagined until we take the real ones.</div>
+        </div>
+      </a>
+      <a class="card" href="./site06/">
+        <div class="icon">✨</div>
+        <div>
+          <div class="title">06 · Starry Night</div>
+          <div class="desc">Constellations that spell your name.</div>
+        </div>
+      </a>
+      <a class="card" href="./site07/">
+        <div class="icon">🎠</div>
+        <div>
+          <div class="title">07 · Reasons Carousel</div>
+          <div class="desc">Spin through things I adore about you.</div>
+        </div>
+      </a>
+      <a class="card" href="./site08/">
+        <div class="icon">🧪</div>
+        <div>
+          <div class="title">08 · Love Meter</div>
+          <div class="desc">Science says it’s 100%—I agree.</div>
+        </div>
+      </a>
+      <a class="card" href="./site09/">
+        <div class="icon">🎆</div>
+        <div>
+          <div class="title">09 · Little Fireworks</div>
+          <div class="desc">Click to set off tiny celebrations.</div>
+        </div>
+      </a>
+      <a class="card" href="./site10/">
+        <div class="icon">✉️</div>
+        <div>
+          <div class="title">10 · Open the Letter</div>
+          <div class="desc">Open an envelope I sealed with a kiss.</div>
+        </div>
+      </a>
+    </main>
+
+    <footer>
+      Made with love, for Janelle.
+    </footer>
+  </div>
+</body>
+</html>

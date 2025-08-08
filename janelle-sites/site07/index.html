@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Janelle · Reasons Carousel</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: linear-gradient(180deg, #fff, #fff4f9); color: #222; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; display: grid; place-items: center; }
+    .wrap { width: min(800px, 92vw); background: #fff; border: 1px solid #0001; border-radius: 18px; box-shadow: 0 12px 36px #ff4d8818; padding: 16px; }
+    h1 { text-align: center; margin: 8px 0 12px; font-size: clamp(24px, 5vw, 36px); }
+    .stage { position: relative; overflow: hidden; border-radius: 12px; }
+    .rail { display: flex; transition: transform .35s ease; }
+    .slide { min-width: 100%; padding: 22px; }
+    .card { background: #fff7fb; border: 1px dashed #ff4d88; color: #842043; border-radius: 12px; padding: 16px; line-height: 1.7; font-size: clamp(15px, 2.8vw, 18px); }
+    .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    button { background: #ff4d88; color: #fff; border: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer; box-shadow: 0 6px 14px #ff4d8833; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    a.back { display: inline-block; margin-top: 14px; color:#ff4d88; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Reasons I adore you, Janelle</h1>
+    <div class="stage">
+      <div class="rail" id="rail"></div>
+    </div>
+    <div class="controls">
+      <button id="prev">← Prev</button>
+      <div id="count"></div>
+      <button id="next">Next →</button>
+    </div>
+    <a class="back" href="../">← Back</a>
+  </div>
+  <script>
+    const reasons = [
+      'Your laugh turns hours into minutes.',
+      'You make ordinary errands feel like tiny adventures.',
+      'You listen like you’re holding a gift.',
+      'Your kindness does not announce itself — it arrives quietly and changes everything.',
+      'You are brave enough to be gentle.',
+      'You make room for other people’s skies while shining your own.',
+      'You say my name like a promise.',
+      'You remember small details and make them feel big.',
+      'You are sunlight I can hold.',
+      'You make me want to be my favorite self.'
+    ];
+    const rail = document.getElementById('rail');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const count = document.getElementById('count');
+    reasons.forEach(t => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      slide.innerHTML = `<div class="card">${t}</div>`;
+      rail.appendChild(slide);
+    });
+    let idx = 0;
+    function update(){
+      rail.style.transform = `translateX(${-idx*100}%)`;
+      count.textContent = `${idx+1} / ${reasons.length}`;
+      prev.disabled = idx === 0; next.disabled = idx === reasons.length - 1;
+    }
+    prev.onclick = () => { idx = Math.max(0, idx-1); update(); };
+    next.onclick = () => { idx = Math.min(reasons.length-1, idx+1); update(); };
+    update();
+  </script>
+</body>
+</html>

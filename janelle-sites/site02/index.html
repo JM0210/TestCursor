@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle · Floating Hearts</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: linear-gradient(180deg, #ffe6f0, #fff);
+      display: grid; place-items: center; overflow: hidden;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial;
+      color: #222;
+    }
+    .msg { position: absolute; top: 24px; text-align: center; width: 100%; }
+    h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); }
+    p { margin: 6px 0 0; opacity: .8; }
+    .world { position: relative; width: 100%; height: 100%; }
+    .heart { position: absolute; font-size: 22px; filter: drop-shadow(0 6px 10px #ff4d8830);}
+    a.back { position: fixed; left: 12px; bottom: 12px; background: #fff; padding: 8px 12px; border-radius: 12px; border:1px solid #0001; text-decoration: none; color:#ff4d88; }
+  </style>
+</head>
+<body>
+  <div class="world" id="world"></div>
+  <div class="msg">
+    <h1>Janelle, my feelings keep rising</h1>
+    <p>Tap or click anywhere to release more hearts.</p>
+  </div>
+  <a class="back" href="../">← Back</a>
+  <script>
+    const world = document.getElementById('world');
+    const emojis = ['💖','💗','💞','💘','💕','💓'];
+    function spawn(x, y) {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      world.appendChild(el);
+      const dx = (Math.random() - 0.5) * 200;
+      const drift = (t) => x + dx * (t*t);
+      const start = performance.now();
+      const duration = 3500 + Math.random()*2500;
+      const startSize = 18 + Math.random()*24;
+      const endSize = startSize * (1.6 + Math.random()*0.6);
+      (function anim(now){
+        const t = (now - start)/duration;
+        if (t >= 1) { el.remove(); return; }
+        const eased = 1 - Math.pow(1 - t, 2);
+        el.style.transform = `translate(${drift(eased)-x}px, ${-240*eased}px) scale(${startSize/22 + eased*(endSize-startSize)/22}) rotate(${(Math.random()-0.5)*40}deg)`;
+        el.style.opacity = String(1 - t);
+        requestAnimationFrame(anim);
+      })(start);
+    }
+    function randomSpawn() {
+      spawn(Math.random() * window.innerWidth, window.innerHeight - 20);
+    }
+    setInterval(randomSpawn, 500);
+    window.addEventListener('pointerdown', (e)=> spawn(e.clientX, e.clientY));
+  </script>
+</body>
+</html>

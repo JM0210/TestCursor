@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle · Typed Confession</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; background: #111; color: #e9e9e9; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .box { width: min(900px, 92vw); border: 1px solid #ffffff18; padding: 24px 20px; border-radius: 14px; background: #1a1a1a; box-shadow: 0 10px 40px #0008; }
+    .cursor { display: inline-block; width: 10px; background: #ff4d88; margin-left: 4px; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    a.back { position: fixed; left: 12px; bottom: 12px; color:#ff89ac; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="out" style="white-space: pre-wrap; line-height: 1.7; font-size: clamp(14px,2.6vw,18px);"></div><span class="cursor"> </span>
+  </div>
+  <a class="back" href="../">← Back</a>
+  <script>
+    const lines = [
+      "Janelle,",
+      "",
+      "I tried to find the perfect words,",
+      "but every time I think of you,",
+      "my heart starts talking before my mouth can.",
+      "",
+      "So I'll type slowly: I love you.",
+      "Not in a fireworks way only,",
+      "but in a quiet, daily, steady way.",
+      "",
+      "If you're willing, I'd like to keep typing this story with you."
+    ];
+    const out = document.getElementById('out');
+    let line = 0, col = 0;
+    function tick() {
+      if (line >= lines.length) return;
+      const current = lines[line];
+      if (col <= current.length) {
+        out.textContent = lines.slice(0, line).join("\n") + (line?"\n":"") + current.slice(0, col);
+        col++;
+      } else {
+        out.textContent = lines.slice(0, line+1).join("\n") + "\n";
+        line++; col = 0;
+      }
+      const delay = 24 + Math.random()*40 + (Math.random() < 0.07 ? 240 : 0);
+      setTimeout(tick, delay);
+    }
+    tick();
+  </script>
+</body>
+</html>

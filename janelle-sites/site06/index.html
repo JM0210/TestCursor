@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Janelle · Starry Night</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: radial-gradient(800px 500px at 50% 20%, #1d2330, #0b0f18 70%); color: #fff; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; overflow: hidden; }
+    canvas { position: fixed; inset: 0; }
+    .msg { position: absolute; inset: 0; display: grid; place-items: center; text-align:center; padding: 20px; }
+    h1 { margin: 0; font-size: clamp(26px,5.4vw,42px); }
+    p { opacity: .9; margin: 8px 0 0; }
+    a.back { position: fixed; left: 12px; bottom: 12px; color: #ff89ac; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <div class="msg">
+    <div>
+      <h1>Janelle, I love you to the stars and back</h1>
+      <p>Every spark in this sky is a tiny reason why.</p>
+    </div>
+  </div>
+  <a class="back" href="../">← Back</a>
+  <script>
+    const c = document.getElementById('sky');
+    const ctx = c.getContext('2d');
+    let stars = [];
+    function resize(){ c.width = innerWidth; c.height = innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    function makeStars() {
+      stars = Array.from({length: Math.min(400, Math.floor(innerWidth*innerHeight/4000))}, () => ({
+        x: Math.random()*c.width,
+        y: Math.random()*c.height,
+        r: Math.random()*1.2 + 0.2,
+        tw: Math.random()*2*Math.PI,
+        v: 0.2 + Math.random()*0.6
+      }));
+    }
+    makeStars();
+    function draw(t){
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.fillStyle = '#0b0f18';
+      ctx.fillRect(0,0,c.width,c.height);
+      for (const s of stars){
+        s.tw += 0.02*s.v;
+        const alpha = 0.5 + 0.5*Math.sin(s.tw);
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 2*Math.PI);
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+    window.addEventListener('pointermove', e => {
+      for (const s of stars){
+        const dx = s.x - e.clientX; const dy = s.y - e.clientY; const d2 = dx*dx + dy*dy;
+        if (d2 < 12000) { s.x += dx*0.004; s.y += dy*0.004; }
+      }
+    });
+  </script>
+</body>
+</html>

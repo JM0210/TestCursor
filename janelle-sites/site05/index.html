@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Janelle · Polaroid Wall</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { background: #fffafc; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; color: #222; }
+    .wrap { width: min(1100px, 94vw); margin: 30px auto; }
+    h1 { text-align: center; margin: 0 0 20px; font-size: clamp(26px,5vw,40px); }
+    p.lead { text-align: center; opacity: .8; margin: 0 0 20px; }
+    .wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 18px; }
+    .polaroid { background: #fff; border: 1px solid #0001; border-radius: 12px; padding: 10px; box-shadow: 0 16px 40px #ff4d8814; transform: rotate(var(--rot,0deg)); transition: transform .2s ease; }
+    .polaroid:hover { transform: rotate(var(--rot,0deg)) translateY(-6px); }
+    .ph { height: 180px; border-radius: 8px; background: linear-gradient(135deg, var(--c1), var(--c2)); display: grid; place-items: center; color: #fff; font-size: 28px; }
+    .cap { text-align: center; margin-top: 8px; font-size: 14px; }
+    a.back { display: inline-block; margin-top: 18px; color:#ff4d88; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Places to fill with you</h1>
+    <p class="lead">Until we take the photos together, I imagined a few.</p>
+    <div class="wall">
+      <div class="polaroid" style="--rot:-2deg; --c1:#ff8fb3; --c2:#ff4d88">
+        <div class="ph">💮</div>
+        <div class="cap">Our first coffee that lasts too long</div>
+      </div>
+      <div class="polaroid" style="--rot:3deg; --c1:#8fd3ff; --c2:#4d9bff">
+        <div class="ph">🌊</div>
+        <div class="cap">A seaside walk with pockets of laughter</div>
+      </div>
+      <div class="polaroid" style="--rot:-4deg; --c1:#ffd38f; --c2:#ff9b4d">
+        <div class="ph">🌇</div>
+        <div class="cap">Sunset that looks a bit like your smile</div>
+      </div>
+      <div class="polaroid" style="--rot:2deg; --c1:#b98fff; --c2:#7b4dff">
+        <div class="ph">🌙</div>
+        <div class="cap">Late-night talks that end with soft goodnights</div>
+      </div>
+      <div class="polaroid" style="--rot:-1deg; --c1:#8fffd3; --c2:#4dff9b">
+        <div class="ph">🎡</div>
+        <div class="cap">A city fair where we win something tiny</div>
+      </div>
+      <div class="polaroid" style="--rot:4deg; --c1:#ffa2bf; --c2:#ff5a84">
+        <div class="ph">🎂</div>
+        <div class="cap">Your birthday, my favorite holiday</div>
+      </div>
+    </div>
+    <a class="back" href="../">← Back</a>
+  </div>
+</body>
+</html>
