@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Janelle · 手写情书</title>
+  <style>
+    :root {
+      --paper:#fffdf8;
+      --ink:#1f1d1a;
+      --rose:#ff4d88;
+      --shadow:#00000025;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background:
+        radial-gradient(1200px 800px at 10% 10%, #ffe6f0, transparent 60%),
+        radial-gradient(1000px 700px at 90% 20%, #e6f7ff, transparent 60%),
+        radial-gradient(900px 900px at 50% 100%, #fff7e6, transparent 60%),
+        #fff;
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      color: var(--ink);
+      display:grid;place-items:center;overflow:hidden;
+    }
+    .scene{perspective:1200px; width:min(900px,92vw);}
+    .letter{
+      position:relative; background:var(--paper);
+      border-radius:18px; border:1px solid #00000010;
+      box-shadow: 0 30px 80px var(--shadow);
+      padding: clamp(20px,4vw,44px);
+      transform-style:preserve-3d;
+      transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+      transition: transform .12s ease;
+    }
+    .paper-lines{
+      position:absolute; inset:0; border-radius:18px; pointer-events:none;
+      background:
+        repeating-linear-gradient( to bottom, transparent 0 28px, #e9e4d880 29px 30px),
+        repeating-linear-gradient( to right, transparent 0 46px, #e9e4d850 47px 48px);
+      mix-blend-mode:multiply; opacity:.5;
+    }
+    h1{font-size:clamp(28px,5vw,46px); margin:0 0 6px}
+    .salute{opacity:.7;margin-bottom:16px}
+    .ink{line-height:1.95; font-size:clamp(16px,2.6vw,20px);}
+
+    /* staged ink reveal */
+    .reveal{--d:0s; position:relative}
+    .reveal > span{background:linear-gradient(90deg, var(--ink) 0 0) no-repeat left/0 100%; color:transparent;
+      -webkit-background-clip:text; background-clip:text; animation: stroke 2.2s ease forwards; animation-delay: var(--d)}
+    @keyframes stroke{to{background-size:100% 100%; color:var(--ink)}}
+
+    .sig{margin-top:22px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; opacity:.85}
+    .kiss{display:inline-block; margin-left:8px; filter: drop-shadow(0 6px 10px #ff4d8830); transform-origin:center; animation: throb 1.8s ease-in-out infinite}
+    @keyframes throb{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+    .floaters{position:fixed; inset:0; pointer-events:none}
+    .p{position:absolute; width:12px; height:16px; background:#fff7; border:1px solid #0001; border-radius:3px; transform: rotate(var(--rot)) translateZ(0); box-shadow:0 6px 14px #0001}
+
+    a.back{position:fixed; left:12px; bottom:12px; color:var(--rose); text-decoration:none; background:#fff; border:1px solid #0001; padding:8px 12px; border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="letter" id="letter">
+      <div class="paper-lines"></div>
+      <h1>亲爱的 Janelle</h1>
+      <div class="salute">在一张安静的纸上，我想慢慢写给你。</div>
+      <div class="ink">
+        <p class="reveal" style="--d:.2s"><span>你的名字像拂晓，轻轻一笔，天色就亮了。</span></p>
+        <p class="reveal" style="--d:1.4s"><span>世界因此有了许多温柔的角落，连风也学会放轻脚步。</span></p>
+        <p class="reveal" style="--d:2.6s"><span>如果“永远”需要练习，我会每天写一遍你的名字。</span></p>
+        <p class="reveal" style="--d:3.8s"><span>把喜欢写成日常，把爱写成答案。</span></p>
+      </div>
+      <div class="sig">—— 永远的我 <span class="kiss">💋</span></div>
+    </div>
+  </div>
+  <div class="floaters" id="floaters"></div>
+  <a class="back" href="../">← 返回</a>
+  <script>
+    // 3D tilt
+    const letter = document.getElementById('letter');
+    const rect = () => letter.getBoundingClientRect();
+    document.addEventListener('pointermove', e=>{
+      const r = rect();
+      const cx = r.left + r.width/2; const cy = r.top + r.height/2;
+      const dx = (e.clientX - cx)/r.width; const dy = (e.clientY - cy)/r.height;
+      letter.style.setProperty('--ry', (dx*10)+'deg');
+      letter.style.setProperty('--rx', (-dy*8)+'deg');
+    });
+    document.addEventListener('pointerleave', ()=>{
+      letter.style.setProperty('--ry','0deg'); letter.style.setProperty('--rx','0deg');
+    });
+
+    // floating parchment particles
+    const floaters = document.getElementById('floaters');
+    function spawn(){
+      const el = document.createElement('div'); el.className='p';
+      const x = Math.random()*innerWidth, y = innerHeight+10;
+      el.style.left = x+'px'; el.style.top = y+'px';
+      el.style.setProperty('--rot', (Math.random()*40-20)+'deg');
+      floaters.appendChild(el);
+      const driftX = (Math.random()*2-1)*80;
+      const rise = 160 + Math.random()*200;
+      const t0 = performance.now(); const dur = 6000 + Math.random()*4000;
+      (function anim(t){
+        const k = (t-t0)/dur; if(k>=1){el.remove(); return}
+        const e = 1-Math.pow(1-k,2);
+        el.style.transform = `translate(${driftX*e}px, ${-rise*e}px) rotate(${(Math.sin(t/500)+Math.random()*0.3)*12}deg)`;
+        el.style.opacity = String(1-k);
+        requestAnimationFrame(anim);
+      })(t0);
+    }
+    setInterval(spawn, 600);
+  </script>
+</body>
+</html>

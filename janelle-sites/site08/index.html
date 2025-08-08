@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Janelle · Love Meter Pro</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{background:linear-gradient(180deg,#fff,#f4fff8); display:grid; place-items:center; font-family:ui-sans-serif,system-ui}
+    .wrap{background:#fff; border:1px solid #0001; border-radius:16px; padding:20px; width:min(760px,92vw); box-shadow:0 10px 30px #00c85322}
+    h1{margin:0 0 10px; text-align:center}
+    .meter{position:relative; height:160px; background:#f1f1f1; border-radius:14px; border:1px solid #0001; overflow:hidden}
+    .needle{position:absolute; left:50%; bottom:16px; width:4px; height:120px; background:linear-gradient(#ff4d88,#ffc107); transform-origin:bottom center; transform:rotate(-90deg); border-radius:3px; box-shadow:0 8px 20px #ff4d8822}
+    .scale{position:absolute; inset:0; pointer-events:none}
+    .btn{display:block; margin:12px auto 0; background:#00c853; color:#fff; border:0; padding:12px 18px; border-radius:12px; cursor:pointer}
+    .result{text-align:center; margin-top:8px; font-weight:700}
+    canvas.fx{position:fixed; inset:0; pointer-events:none}
+    a.back{position:fixed; left:12px; bottom:12px; color:#ff4d88; text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Love Meter (press and hold)</h1>
+    <div class="meter">
+      <div class="needle" id="needle"></div>
+      <div class="scale" id="scale"></div>
+    </div>
+    <button class="btn" id="btn">Press and hold</button>
+    <div class="result" id="result"></div>
+  </div>
+  <canvas class="fx" id="fx"></canvas>
+  <a class="back" href="../">← Back</a>
+  <script>
+    const needle=document.getElementById('needle');
+    const result=document.getElementById('result');
+    const scale=document.getElementById('scale');
+    let angle=-90, vel=0, holding=false;
+
+    // render scale marks
+    for(let i=0;i<=10;i++){
+      const a=-90 + i*18; const d=document.createElement('div'); d.style.position='absolute'; d.style.left='50%'; d.style.bottom='16px'; d.style.width='2px'; d.style.height='14px'; d.style.background='#0004'; d.style.transformOrigin='bottom center'; d.style.transform=`translateX(-1px) rotate(${a}deg)`; scale.appendChild(d);
+    }
+
+    function step(){
+      const target = holding ? 90 : -90;
+      const acc = (target - angle) * 0.08; vel += acc; vel *= 0.86; angle += vel;
+      needle.style.transform = `rotate(${angle}deg)`;
+      const pct = Math.round((angle+90)/180*100);
+      result.textContent = pct<100 ? `Affinity: ${pct}%` : `Janelle ❤ You = 100% (destiny confirmed)`;
+      requestAnimationFrame(step);
+    }
+    step();
+
+    const btn=document.getElementById('btn');
+    function down(){ holding=true; }
+    function up(){ holding=false; if((angle+90)>170) confetti(); }
+    btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up);
+
+    // Confetti
+    const cvs=document.getElementById('fx'), ctx=cvs.getContext('2d'); function rs(){cvs.width=innerWidth;cvs.height=innerHeight} addEventListener('resize',rs); rs();
+    let parts=[]; function confetti(){ for(let i=0;i<260;i++){ parts.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-0.5)*8,vy:(Math.random()-0.8)*8,g:0.15+Math.random()*0.1,c:`hsl(${Math.random()*360},90%,60%)`,w:2+Math.random()*3,h:6+Math.random()*6,rot:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,life:200+Math.random()*80}); } }
+    (function fx(){ ctx.clearRect(0,0,cvs.width,cvs.height); for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.vx*=0.99; p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life--; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); if(p.life<=0) parts.splice(i,1);} requestAnimationFrame(fx); })();
+  </script>
+</body>
+</html>
