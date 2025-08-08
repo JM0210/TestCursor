@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ff7ab6" />
+  <title>Janelle, do you want to be my girlfriend?</title>
+  <meta name="description" content="A floating love confession with hearts, soft gradients, and playful interactions" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <main class="container" role="main">
+    <header class="heading" aria-live="polite">
+      <h1 class="script floaty">Janelle</h1>
+      <h2 class="sub floaty-delay">Do you want to be my girlfriend?</h2>
+      <p class="note">“浮动展现：Janelle, do you want to be my girlfriend?”</p>
+    </header>
+
+    <section class="cta" aria-label="Answer">
+      <button id="btn-yes" class="btn yes" aria-label="Yes">Yes 💖</button>
+      <button id="btn-no" class="btn no" aria-label="No">No 🙈</button>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ❤️ by someone who can't stop thinking of you.</p>
+    </footer>
+  </main>
+
+  <div id="celebrate" class="celebrate hidden" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <div class="dialog">
+      <h3 id="celebrate-title" class="script">Yay! 💘</h3>
+      <p>Thank you for saying yes. You just made my world sparkle.</p>
+      <button id="btn-close" class="btn ghost" aria-label="Close">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
