@@ -3,66 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For Janelle · Little Fireworks</title>
+  <title>For Janelle · Fireworks Show</title>
   <style>
-    html, body { height: 100%; margin: 0; }
-    body { background: radial-gradient(900px 600px at 50% 40%, #fff, #ffe6f0); display: grid; place-items: center; overflow: hidden; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; }
-    .msg { position: absolute; top: 22px; text-align: center; width: 100%; color:#222; }
-    h1 { margin: 0; font-size: clamp(26px,5.4vw,40px); }
-    p { margin: 6px 0 0; opacity: .8; }
-    canvas { position: fixed; inset: 0; pointer-events: none; }
-    a.back { position: fixed; left: 12px; bottom: 12px; color:#ff4d88; text-decoration: none; }
+    html,body{height:100%;margin:0}
+    body{background:radial-gradient(900px 600px at 50% 40%, #fff, #ffe6f0); display:grid; place-items:center; overflow:hidden; font-family:ui-sans-serif,system-ui}
+    canvas{position:fixed; inset:0}
+    .ui{position:fixed; top:16px; width:100%; text-align:center}
+    a.back{position:fixed; left:12px; bottom:12px; color:#ff4d88; text-decoration:none; background:#fff; border:1px solid #0001; padding:8px 12px; border-radius:12px}
   </style>
 </head>
 <body>
-  <div class="msg">
-    <h1>Every click, a tiny celebration for you, Janelle</h1>
-    <p>Tap or click to launch confetti.</p>
-  </div>
-  <canvas id="fx"></canvas>
+  <canvas id="c"></canvas>
+  <div class="ui"><div>Click to launch fireworks · Auto show running</div></div>
   <a class="back" href="../">← Back</a>
   <script>
-    const c = document.getElementById('fx');
-    const ctx = c.getContext('2d');
-    function resize(){ c.width = innerWidth; c.height = innerHeight; }
-    addEventListener('resize', resize); resize();
-    const parts = [];
-    function spawn(x, y){
-      const colors = ['#ff4d88','#ff9a00','#00c853','#3d5afe','#ff1744'];
-      for (let i=0;i<100;i++){
-        parts.push({
-          x, y,
-          vx: (Math.random()-0.5)*6,
-          vy: -Math.random()*6-2,
-          g: 0.08 + Math.random()*0.06,
-          life: 80 + Math.random()*40,
-          color: colors[Math.floor(Math.random()*colors.length)],
-          w: 2 + Math.random()*3,
-          h: 6 + Math.random()*6,
-          rot: Math.random()*Math.PI,
-          vr: (Math.random()-0.5)*0.2
-        });
+    const c=document.getElementById('c'), ctx=c.getContext('2d');
+    function rs(){c.width=innerWidth; c.height=innerHeight} addEventListener('resize',rs); rs();
+    let rockets=[], sparks=[];
+
+    function launch(x){ rockets.push({x:x||Math.random()*c.width, y:c.height+10, vx:(Math.random()-0.5)*1.2, vy:-7-Math.random()*3, trail:[]}); }
+    function explode(x,y,type){
+      const colors=['#ff4d88','#ffd166','#06d6a0','#118ab2','#ef476f'];
+      const n= type==='heart'? 240 : 180;
+      for(let i=0;i<n;i++){
+        let ang, sp;
+        if(type==='heart'){
+          // heart parametric
+          const t = (i/n)*Math.PI*2; const R=2.0; const hx = 16*Math.pow(Math.sin(t),3); const hy = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+          ang = Math.atan2(-hy, hx); sp = 2.2 + Math.random()*1.2;
+        }else{
+          ang = (i/n)*Math.PI*2; sp = 2.5 + Math.random()*1.5;
+        }
+        sparks.push({x,y, vx: Math.cos(ang)*sp + (Math.random()-0.5)*0.6, vy: Math.sin(ang)*sp + (Math.random()-0.5)*0.6, life: 120+Math.random()*60, c: colors[Math.floor(Math.random()*colors.length)], trail:[]});
       }
     }
-    addEventListener('pointerdown', e => spawn(e.clientX, e.clientY));
+
+    addEventListener('click', e=> launch(e.clientX));
+    setInterval(()=>launch(), 900);
+
     function step(){
       ctx.clearRect(0,0,c.width,c.height);
-      for (let i=parts.length-1;i>=0;i--){
-        const p = parts[i];
-        p.vx *= 0.99;
-        p.vy += p.g;
-        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-        ctx.restore();
-        if (p.life <= 0) parts.splice(i,1);
+      // rockets
+      for(let i=rockets.length-1;i>=0;i--){ const r=rockets[i]; r.vy+=0.02; r.x+=r.vx; r.y+=r.vy; r.trail.push({x:r.x,y:r.y,life:20}); if(r.trail.length>20) r.trail.shift();
+        ctx.strokeStyle='rgba(0,0,0,.15)'; ctx.lineWidth=2; ctx.beginPath(); for(let t=0;t<r.trail.length-1;t++){ const a=r.trail[t], b=r.trail[t+1]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);} ctx.stroke();
+        ctx.fillStyle='#000'; ctx.fillRect(r.x-1,r.y-1,2,2);
+        if(r.vy>0){ explode(r.x,r.y, Math.random()<0.5?'circle':'heart'); rockets.splice(i,1); }
+      }
+      // sparks
+      for(let i=sparks.length-1;i>=0;i--){ const s=sparks[i]; s.vx*=0.99; s.vy*=0.99; s.vy+=0.02; s.x+=s.vx; s.y+=s.vy; s.life--; s.trail.push({x:s.x,y:s.y,life:10}); if(s.trail.length>10) s.trail.shift();
+        ctx.strokeStyle=s.c+'AA'; ctx.beginPath(); for(let t=0;t<s.trail.length-1;t++){ const a=s.trail[t], b=s.trail[t+1]; ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);} ctx.stroke();
+        ctx.fillStyle=s.c; ctx.fillRect(s.x-1,s.y-1,2,2);
+        if(s.life<=0) sparks.splice(i,1);
       }
       requestAnimationFrame(step);
-    }
-    step();
+    } step();
   </script>
 </body>
 </html>

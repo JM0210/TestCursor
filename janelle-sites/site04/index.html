@@ -1,59 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>For Janelle · Little Timeline</title>
+  <title>For Janelle · 时间线</title>
   <style>
-    html, body { height: 100%; margin: 0; }
-    body { background: linear-gradient(180deg, #fff, #f7fbff); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; color: #222; }
-    .wrap { width: min(900px, 92vw); margin: 40px auto; }
-    h1 { text-align: center; margin: 0 0 20px; font-size: clamp(26px,5.2vw,40px); }
-    p.lead { text-align: center; margin: 0 0 24px; opacity: .8; }
-    .line { position: relative; margin: 28px 0; }
-    .line::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: linear-gradient(#ff8fb3, #ff4d88); }
-    .item { display: grid; grid-template-columns: 60px 1fr; gap: 16px; padding: 12px 0; }
-    .dot { width: 16px; height: 16px; border-radius: 999px; background: #ff4d88; box-shadow: 0 0 0 4px #ff4d8833; margin-left: 12px; margin-top: 6px; }
-    .card { background: #fff; border: 1px solid #0001; border-radius: 12px; padding: 14px; box-shadow: 0 8px 24px #0000000e; }
-    .when { font-weight: 700; margin-bottom: 6px; font-size: 14px; color: #ff4d88; }
-    a.back { display: inline-block; margin-top: 16px; color: #ff4d88; text-decoration: none; }
+    html, body {height:100%; margin:0}
+    body{font-family:ui-sans-serif,system-ui; color:#222; background:#f7fbff}
+    .hero{position:relative; height:50vh; display:grid; place-items:center; overflow:hidden;}
+    .layers{position:absolute; inset:0}
+    .l{position:absolute; inset:0; background:radial-gradient(700px 400px at 20% 30%, #ffe6f0, transparent 60%)}
+    .l2{position:absolute; inset:0; background:radial-gradient(700px 400px at 80% 20%, #e6f7ff, transparent 60%)}
+    h1{position:relative; font-size:clamp(28px,6vw,48px); margin:0}
+
+    .wrap{width:min(900px,92vw); margin: 0 auto 60px}
+    .timeline{position:relative; padding: 18px 0 18px 46px}
+    .timeline:before{content:""; position:absolute; left:22px; top:0; bottom:0; width:4px; background:linear-gradient(#ff8fb3, #ff4d88); border-radius:6px;}
+    .progress{position:absolute; left:22px; top:0; width:4px; background:#222; border-radius:6px; height:0}
+    .item{display:grid; grid-template-columns: 1fr; margin:20px 0; opacity:0; transform: translateY(20px); transition: all .6s ease}
+    .item.show{opacity:1; transform:none}
+    .card{background:#fff; border:1px solid #0001; border-radius:12px; padding:14px; box-shadow:0 10px 30px #00000010}
+    .when{font-weight:700; color:#ff4d88; font-size:14px; margin-bottom:6px}
+    a.back{position:fixed; left:12px; bottom:12px; color:#ff4d88; text-decoration:none}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Little moments that felt like forever</h1>
-    <p class="lead">For Janelle — just some of the reasons my heart keeps choosing you.</p>
-    <div class="line">
-      <div class="item">
-        <div class="dot"></div>
-        <div class="card">
-          <div class="when">The first hello</div>
-          <div>I did not know a smile could rearrange my whole day the way yours did.</div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="dot"></div>
-        <div class="card">
-          <div class="when">A shared laugh</div>
-          <div>The kind that makes you forget the joke and remember the person.</div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="dot"></div>
-        <div class="card">
-          <div class="when">A quiet walk</div>
-          <div>Silence felt full — like the world understood we didn’t need words.</div>
-        </div>
-      </div>
-      <div class="item">
-        <div class="dot"></div>
-        <div class="card">
-          <div class="when">A little goodbye</div>
-          <div>That was really a promise to meet the next hello sooner.</div>
-        </div>
-      </div>
+  <div class="hero">
+    <div class="layers">
+      <div class="l" data-speed="-20"></div>
+      <div class="l2" data-speed="-10"></div>
     </div>
-    <a class="back" href="../">← Back</a>
+    <h1>和你有关的小事，会变成一辈子的事</h1>
   </div>
+  <div class="wrap">
+    <div class="timeline" id="tl">
+      <div class="progress" id="pg"></div>
+      <div class="item"><div class="card"><div class="when">第一声你好</div><div>你笑的时候，天气自动变晴。</div></div></div>
+      <div class="item"><div class="card"><div class="when">一次很长的聊天</div><div>话题换了很多次，心意只更确定。</div></div></div>
+      <div class="item"><div class="card"><div class="when">并肩走路</div><div>沉默不是空白，是被你填满的安稳。</div></div></div>
+      <div class="item"><div class="card"><div class="when">告别与约定</div><div>每次再见，都像一个新的开始。</div></div></div>
+      <div class="item"><div class="card"><div class="when">以后</div><div>把“平凡”两个字，写得很好看。</div></div></div>
+    </div>
+  </div>
+  <a class="back" href="../">← 返回</a>
+  <script>
+    // parallax
+    addEventListener('scroll', ()=>{
+      document.querySelectorAll('[data-speed]').forEach(el=>{
+        const sp = Number(el.dataset.speed)||0; el.style.transform = `translateY(${scrollY/sp}px)`;
+      });
+    });
+    // reveal on enter + progress line
+    const items=[...document.querySelectorAll('.item')];
+    const tl=document.getElementById('tl'); const pg=document.getElementById('pg');
+    const io=new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); });
+    },{threshold:.2, rootMargin:'-80px 0px -80px 0px'});
+    items.forEach(i=>io.observe(i));
+    function upd(){
+      const r = tl.getBoundingClientRect();
+      const start = Math.max(0, 0 - r.top);
+      const end = Math.min(r.height, window.innerHeight - r.top);
+      const h = Math.max(0, end - start);
+      pg.style.height = Math.min(r.height, start + h*0.5) + 'px';
+    }
+    addEventListener('scroll', upd); addEventListener('resize', upd); upd();
+  </script>
 </body>
 </html>

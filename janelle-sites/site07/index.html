@@ -3,67 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For Janelle · Reasons Carousel</title>
+  <title>For Janelle · 3D Reasons</title>
   <style>
-    html, body { height: 100%; margin: 0; }
-    body { background: linear-gradient(180deg, #fff, #fff4f9); color: #222; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto; display: grid; place-items: center; }
-    .wrap { width: min(800px, 92vw); background: #fff; border: 1px solid #0001; border-radius: 18px; box-shadow: 0 12px 36px #ff4d8818; padding: 16px; }
-    h1 { text-align: center; margin: 8px 0 12px; font-size: clamp(24px, 5vw, 36px); }
-    .stage { position: relative; overflow: hidden; border-radius: 12px; }
-    .rail { display: flex; transition: transform .35s ease; }
-    .slide { min-width: 100%; padding: 22px; }
-    .card { background: #fff7fb; border: 1px dashed #ff4d88; color: #842043; border-radius: 12px; padding: 16px; line-height: 1.7; font-size: clamp(15px, 2.8vw, 18px); }
-    .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-    button { background: #ff4d88; color: #fff; border: 0; padding: 10px 14px; border-radius: 10px; cursor: pointer; box-shadow: 0 6px 14px #ff4d8833; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    a.back { display: inline-block; margin-top: 14px; color:#ff4d88; text-decoration: none; }
+    html,body{height:100%;margin:0}
+    body{background:linear-gradient(180deg,#fff,#fff4f9); font-family:ui-sans-serif,system-ui; display:grid; place-items:center; color:#222}
+    .wrap{width:min(1000px,94vw)}
+    h1{text-align:center; margin:10px 0 20px; font-size:clamp(24px,5vw,40px)}
+    .stage{position:relative; height:360px; perspective:1200px; overflow:visible}
+    .card{position:absolute; top:50%; left:50%; transform-style:preserve-3d; width:520px; padding:20px; border-radius:16px; color:#fff; box-shadow:0 20px 60px #0001; border:1px solid #fff3; background:linear-gradient(135deg,var(--c1),var(--c2)); will-change:transform, opacity}
+    .controls{display:flex; justify-content:space-between; align-items:center; margin-top:8px}
+    button{background:#ff4d88; color:#fff; border:0; padding:10px 14px; border-radius:10px; cursor:pointer}
+    a.back{position:fixed; left:12px; bottom:12px; color:#ff4d88; text-decoration:none}
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Reasons I adore you, Janelle</h1>
-    <div class="stage">
-      <div class="rail" id="rail"></div>
-    </div>
+    <div class="stage" id="stage"></div>
     <div class="controls">
       <button id="prev">← Prev</button>
       <div id="count"></div>
       <button id="next">Next →</button>
     </div>
-    <a class="back" href="../">← Back</a>
   </div>
+  <a class="back" href="../">← Back</a>
   <script>
-    const reasons = [
-      'Your laugh turns hours into minutes.',
-      'You make ordinary errands feel like tiny adventures.',
-      'You listen like you’re holding a gift.',
-      'Your kindness does not announce itself — it arrives quietly and changes everything.',
-      'You are brave enough to be gentle.',
-      'You make room for other people’s skies while shining your own.',
-      'You say my name like a promise.',
-      'You remember small details and make them feel big.',
-      'You are sunlight I can hold.',
-      'You make me want to be my favorite self.'
+    const reasons=[
+      {t:'Your laugh turns hours into minutes.', c1:'#ff8fb3', c2:'#ff4d88'},
+      {t:'You make errands feel like tiny adventures.', c1:'#8fd3ff', c2:'#4d9bff'},
+      {t:'You listen like you’re holding a gift.', c1:'#ffd38f', c2:'#ff9b4d'},
+      {t:'Kindness that arrives quietly and changes everything.', c1:'#b98fff', c2:'#7b4dff'},
+      {t:'Brave enough to be gentle.', c1:'#8fffd3', c2:'#4dff9b'},
+      {t:'You say my name like a promise.', c1:'#ffa2bf', c2:'#ff5a84'},
+      {t:'You remember small details and make them big.', c1:'#ffc3a0', c2:'#ff677d'},
     ];
-    const rail = document.getElementById('rail');
-    const prev = document.getElementById('prev');
-    const next = document.getElementById('next');
-    const count = document.getElementById('count');
-    reasons.forEach(t => {
-      const slide = document.createElement('div');
-      slide.className = 'slide';
-      slide.innerHTML = `<div class="card">${t}</div>`;
-      rail.appendChild(slide);
-    });
-    let idx = 0;
-    function update(){
-      rail.style.transform = `translateX(${-idx*100}%)`;
-      count.textContent = `${idx+1} / ${reasons.length}`;
-      prev.disabled = idx === 0; next.disabled = idx === reasons.length - 1;
+    const stage=document.getElementById('stage'); const count=document.getElementById('count');
+    const cards=reasons.map((r,i)=>{ const el=document.createElement('div'); el.className='card'; el.style.setProperty('--c1',r.c1); el.style.setProperty('--c2',r.c2); el.innerHTML=r.t; stage.appendChild(el); return el; });
+    let idx=0; let timer=null;
+    function layout(){
+      cards.forEach((el,i)=>{
+        const d=i-idx; // relative index
+        const z = -Math.abs(d)*120;
+        const x = d*220;
+        const r = d* -20;
+        const s = Math.max(0.6, 1 - Math.abs(d)*0.1);
+        el.style.transform = `translate3d(${x}px, -50%, ${z}px) rotateY(${r}deg) scale(${s})`;
+        el.style.opacity = String(Math.max(0, 1 - Math.abs(d)*0.35));
+        el.style.zIndex = String(100 - Math.abs(d));
+      });
+      count.textContent = `${idx+1} / ${cards.length}`;
     }
-    prev.onclick = () => { idx = Math.max(0, idx-1); update(); };
-    next.onclick = () => { idx = Math.min(reasons.length-1, idx+1); update(); };
-    update();
+    function next(){ idx=(idx+1)%cards.length; layout(); }
+    function prev(){ idx=(idx-1+cards.length)%cards.length; layout(); }
+    document.getElementById('next').onclick=()=>{ next(); resetAuto(); };
+    document.getElementById('prev').onclick=()=>{ prev(); resetAuto(); };
+    addEventListener('keydown', e=>{ if(e.key==='ArrowRight'){ next(); resetAuto(); } if(e.key==='ArrowLeft'){ prev(); resetAuto(); } });
+    function auto(){ timer=setInterval(next, 2600); }
+    function resetAuto(){ clearInterval(timer); auto(); }
+    layout(); auto();
   </script>
 </body>
 </html>
